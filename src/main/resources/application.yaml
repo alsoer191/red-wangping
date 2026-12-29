@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: red-wangping
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/red_wangping?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: "123456"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+server:
+  port: 8080
+  servlet:
+    context-path: /
+json-serializer:
+  write-dates-as-timestamps: false
+
+deepseek:
+  api-key: ${DEEPSEEK_API_KEY:www.com}
+  base-url: https://api.deepseek.com
+  model: deepseek-chat
+  timeout-seconds: 60
+
+app:
+  cors:
+    allowed-origins:
+      - "http://localhost:5173"
+      - "http://127.0.0.1:5173"
